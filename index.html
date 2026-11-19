@@ -1,0 +1,43 @@
+<!doctype html>
+<html lang="ru">
+<head>
+  <meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><meta name="theme-color" content="#101112">
+  <meta name="description" content="Личная статистика поражений на FACEIT CS2 — повторяющиеся соперники из истории матчей.">
+  <title>Долгий список — FACEIT CS2</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=DM+Mono:wght@400;500&family=Manrope:wght@400;500;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="/style.css"><script defer src="/app.js"></script>
+</head>
+<body>
+  <div class="noise" aria-hidden="true"></div>
+  <header class="topbar"><a class="brand" href="/"><span class="brand-mark">F</span><span>FRAG<br><b>MEMORY</b></span></a><div class="topbar-right"><span class="live-dot"></span><span>FACEIT DATA / CS2</span><span class="topbar-line"></span><span class="edition">PERSONAL STATS TOOL</span></div></header>
+  <main>
+    <section class="intro">
+      <div class="intro-copy"><p class="kicker"><span>ЛИЧНАЯ АНАЛИТИКА</span><span>01 — 04</span></p><h1>Долгий<br><em>список.</em></h1><p class="intro-text">Все, кто оставил тебя за экраном<br>поражения. Теперь — поимённо.</p></div>
+      <div class="profile-card"><div class="profile-orbit" aria-hidden="true"><i></i><b></b></div><div class="profile-info"><img id="avatar" class="avatar" alt="" hidden><div id="avatar-fallback" class="avatar-fallback">Z</div><div><span class="micro-label">ИГРОК / CS2</span><h2 id="profile-name">zuXXXra</h2><p id="profile-meta">FACEIT профиль</p></div></div><a id="profile-link" class="profile-link" href="https://www.faceit.com/ru/players/zuXXXra" target="_blank" rel="noreferrer">ОТКРЫТЬ FACEIT ↗</a></div>
+    </section>
+
+    <section class="controls" aria-label="Настройки анализа"><div class="control-copy"><span class="micro-label">01 / ПЕРИОД ИГР</span><p>Выбери, насколько далеко заглянуть.</p></div><form id="search-form"><label class="nickname-field"><span class="micro-label">FACEIT НИК</span><input id="nickname" maxlength="32" value="zuXXXra" aria-label="Ник FACEIT"></label><label class="period-field"><span class="micro-label">ПЕРИОД</span><select id="period" aria-label="Период матчей"><option value="30">30 дней</option><option value="90" selected>90 дней</option><option value="365">365 дней</option><option value="all">Вся история*</option></select></label><button id="search-button" class="analyze-button" type="submit"><span>НАЙТИ ИМЕНА</span><b>↗</b></button></form></section>
+
+    <div id="status" class="status" role="status" aria-live="polite"><span class="status-icon">i</span><span id="status-text">Загружаю публичную историю FACEIT…</span></div>
+
+    <section class="stats" aria-label="Итоги периода">
+      <article class="stat-card stat-feature"><span class="micro-label">ПОРАЖЕНИЯ</span><strong id="loss-count">—</strong><span>матчей за период</span><i class="stat-stroke"></i></article>
+      <article class="stat-card"><span class="micro-label">СОПЕРНИКОВ В СПИСКЕ</span><strong id="opponent-count">—</strong><span>игроков из команд победителей</span></article>
+      <article class="stat-card"><span class="micro-label">МАТЧЕЙ ИЗУЧЕНО</span><strong id="match-count">—</strong><span id="match-detail">из доступной истории</span></article>
+      <article class="stat-card stat-highlight"><span class="micro-label">ЧАЩЕ ВСЕХ</span><strong id="top-name">—</strong><span id="top-detail">появится после анализа</span></article>
+    </section>
+
+    <section class="ranking-section"><div class="section-heading"><div><p class="kicker">02 / ПОВТОРНЫЕ ВСТРЕЧИ</p><h2>Те самые.</h2></div><div class="sort-label">СНАЧАЛА САМЫЕ ЧАСТЫЕ <span>↓</span></div></div>
+      <div class="table-wrap"><table><thead><tr><th class="rank-col">#</th><th>ИГРОК</th><th>УРОВЕНЬ</th><th>ПОРАЖЕНИЙ</th><th>ПОСЛЕДНИЙ РАЗ</th><th></th></tr></thead><tbody id="opponents-body"><tr class="placeholder-row"><td colspan="6"><span class="loader"></span><span>Собираем список соперников…</span></td></tr></tbody></table></div>
+      <p class="table-footnote">Учитываются только завершённые матчи, где FACEIT API позволяет определить команду игрока и победителя.</p>
+    </section>
+
+    <section class="recent-section"><div class="section-heading"><div><p class="kicker">03 / В АРХИВЕ</p><h2>Последние поражения.</h2></div><span class="archive-note">СВЕЖИЕ МАТЧИ ИЗ ВЫБРАННОГО ПЕРИОДА</span></div><div id="recent-list" class="recent-list"><div class="empty-recent">Появятся после загрузки истории.</div></div></section>
+
+    <section class="method"><span class="method-number">04</span><div><p class="kicker">КАК СЧИТАЕТСЯ СПИСОК</p><p>Берём историю матчей FACEIT, определяем проигранные игры, затем добавляем каждого соперника из команды победителей. Повторные встречи складываются. Это список оппонентов из твоих поражений, а не оценка их игры или поведения.</p></div><span class="method-stamp">НЕ ЗАБЫТО<br>НЕ ПРОЩЕНО*</span></section>
+  </main>
+  <footer><span>FRAG MEMORY / НЕОФИЦИАЛЬНЫЙ ПРОЕКТ</span><span>ДАННЫЕ: FACEIT DATA API</span><a href="https://docs.faceit.com/docs/data-api/" target="_blank" rel="noreferrer">ДОКУМЕНТАЦИЯ ↗</a></footer>
+  <template id="opponent-template"><tr><td class="rank-col rank"></td><td><div class="player-cell"><img class="player-avatar" alt="" hidden><span class="player-initial"></span><a class="player-name" target="_blank" rel="noreferrer"></a></div></td><td class="level-cell"></td><td><span class="loss-badge"></span></td><td class="date-cell"></td><td class="external-cell">↗</td></tr></template>
+</body>
+</html>
